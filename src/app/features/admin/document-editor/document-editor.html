@@ -1,0 +1,41 @@
+<div class="mb-8 flex items-center justify-between">
+  <div>
+    <a routerLink="/admin/clients/1" class="text-secondary hover:text-primary transition-colors text-label-sm inline-flex items-center gap-1 mb-4">
+      ← Volver al Cliente
+    </a>
+    <h1 class="text-h2 text-tertiary">Editando Documento</h1>
+  </div>
+  
+  <div class="flex items-center gap-4">
+    <app-button variant="secondary" routerLink="/admin/clients/1">Cancelar</app-button>
+    <app-button variant="primary">Guardar Cambios</app-button>
+  </div>
+</div>
+
+<div class="bg-surface rounded-card p-6 shadow-sm border border-border">
+  <div class="mb-4 border-b border-border pb-4 flex gap-2">
+    <!-- Toolbar -->
+    <button (click)="editor?.chain()?.focus()?.toggleHeading({ level: 1 })?.run()" [class.text-primary]="editor?.isActive('heading', { level: 1 })" class="px-2 py-1 bg-neutral rounded font-bold hover:bg-border">H1</button>
+    <button (click)="editor?.chain()?.focus()?.toggleHeading({ level: 2 })?.run()" [class.text-primary]="editor?.isActive('heading', { level: 2 })" class="px-2 py-1 bg-neutral rounded font-bold hover:bg-border">H2</button>
+    <button (click)="editor?.chain()?.focus()?.toggleBold()?.run()" [class.text-primary]="editor?.isActive('bold')" class="px-2 py-1 bg-neutral rounded font-bold hover:bg-border">B</button>
+    <button (click)="editor?.chain()?.focus()?.toggleItalic()?.run()" [class.text-primary]="editor?.isActive('italic')" class="px-2 py-1 bg-neutral rounded italic hover:bg-border">I</button>
+    <button (click)="editor?.chain()?.focus()?.toggleBulletList()?.run()" [class.text-primary]="editor?.isActive('bulletList')" class="px-2 py-1 bg-neutral rounded hover:bg-border">• Lista</button>
+  </div>
+  
+  <div class="prose-doc outline-none focus:outline-none focus-visible:outline-none min-h-[200px]">
+    <div id="tiptap-editor"></div>
+  </div>
+</div>
+
+<div class="mt-8">
+  <h3 class="text-h4 text-tertiary mb-4">Adjuntos</h3>
+  <app-drag-drop-upload (filesSelected)="onFilesSelected($event)" [multiple]="true"></app-drag-drop-upload>
+  <ul class="mt-4 space-y-2">
+    <li *ngFor="let file of attachedFiles" class="text-body-sm text-secondary bg-neutral p-2 rounded inline-flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+      </svg>
+      {{ file.name }}
+    </li>
+  </ul>
+</div>

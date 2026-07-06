@@ -1,0 +1,51 @@
+<div class="mb-8 flex items-center justify-between">
+  <div>
+    <a routerLink="/admin" class="text-secondary hover:text-primary transition-colors text-label-sm inline-flex items-center gap-1 mb-4">
+      ← Volver a clientes
+    </a>
+    <h1 class="text-h2 text-tertiary">{{ client.name }}</h1>
+    <p class="text-secondary text-body-md">{{ client.email }}</p>
+  </div>
+  
+  <div class="flex items-center gap-4">
+    <!-- 2 clicks update simulated by a dropdown-like interaction -->
+    <div class="relative">
+      <app-chip [variant]="client.status === 'Completado' ? 'success' : client.status === 'Pendiente' ? 'warning' : 'primary'" class="cursor-pointer">
+        {{ client.status }} ▾
+      </app-chip>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <div class="md:col-span-2 space-y-8">
+    <div class="bg-surface border border-border rounded-card p-6">
+      <h3 class="text-h4 text-tertiary mb-4">Actividades</h3>
+      <div class="space-y-4">
+        <div *ngFor="let activity of client.activities" class="flex items-center justify-between p-4 border border-border rounded-lg">
+          <div>
+            <h4 class="font-semibold text-tertiary mb-1">{{ activity.title }}</h4>
+            <p class="text-body-sm text-secondary">{{ activity.description }}</p>
+          </div>
+          <app-chip [variant]="activity.status === 'done' ? 'success' : activity.status === 'pending' ? 'warning' : 'neutral'">
+            {{ activity.status === 'done' ? 'Hecho' : activity.status === 'pending' ? 'Pendiente' : 'En espera' }}
+          </app-chip>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-8">
+    <div class="bg-surface border border-border rounded-card p-6">
+      <h3 class="text-h4 text-tertiary mb-4">Documentación</h3>
+      <div class="space-y-2">
+        <a *ngFor="let doc of client.documents" [routerLink]="['/admin/clients', client.id, 'documents', doc.id, 'edit']" class="flex items-center gap-2 p-3 rounded-lg hover:bg-neutral transition-colors text-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          {{ doc.title }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="mb-8">
+  <a routerLink="/admin" class="text-secondary hover:text-primary transition-colors text-label-sm inline-flex items-center gap-1 mb-4">
+    ← Volver a clientes
+  </a>
+  <h1 class="text-h2 text-tertiary">Nuevo Cliente</h1>
+</div>
+
+<div class="max-w-2xl bg-surface border border-border rounded-card p-8">
+  <form (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+    <div>
+      <label for="name" class="lc-label">Nombre de la Empresa</label>
+      <input type="text" id="name" name="name" [(ngModel)]="name" required class="lc-input" placeholder="Ej. Acme Corp">
+    </div>
+    
+    <div>
+      <label for="email" class="lc-label">Email del Dueño / Gerente</label>
+      <input type="email" id="email" name="email" [(ngModel)]="email" required class="lc-input" placeholder="dueño@acme.com">
+    </div>
+    
+    <div class="pt-4 flex justify-end gap-4">
+      <app-button type="button" variant="ghost" routerLink="/admin">Cancelar</app-button>
+      <app-button type="submit" variant="primary">Crear Cliente e Invitar</app-button>
+    </div>
+  </form>
+</div>

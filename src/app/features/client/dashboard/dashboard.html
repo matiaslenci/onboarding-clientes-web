@@ -1,0 +1,71 @@
+<div class="lc-container py-8">
+  <div class="mb-8">
+    <h1 class="text-h2 text-tertiary">Hola, {{ clientName }}</h1>
+    <p class="text-secondary text-body-lg">Acá podés ver el estado de tu proyecto</p>
+  </div>
+  
+  <div class="bg-primary-soft border border-primary/20 rounded-card p-6 mb-8 flex items-start gap-6">
+    <div class="flex-1">
+      <h2 class="text-h3 text-primary mb-2">Qué necesito de vos</h2>
+      <p class="text-secondary text-body-md mb-4">Para poder avanzar con el desarrollo, necesitamos que completes lo siguiente:</p>
+      
+      <div class="space-y-4">
+        <div class="bg-surface rounded-lg p-4 border border-border flex items-center justify-between">
+          <div>
+            <h4 class="font-semibold text-tertiary">Checklist de Accesos</h4>
+            <p class="text-body-sm text-secondary">Credenciales de hosting y dominio</p>
+          </div>
+          <app-button variant="primary">Completar</app-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="space-y-6">
+      <h2 class="text-h3 text-tertiary">Fases del Proyecto</h2>
+      <div class="bg-surface border border-border rounded-card p-6">
+        <div class="relative pl-6 border-l-2 border-primary space-y-8">
+          <div class="relative">
+            <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-primary ring-4 ring-surface"></div>
+            <h4 class="text-label-md text-tertiary">1. Kickoff y Estrategia</h4>
+            <p class="text-body-sm text-secondary">Definición de objetivos</p>
+            <app-chip variant="success" class="mt-2 block w-fit">Completado</app-chip>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-primary ring-4 ring-surface"></div>
+            <h4 class="text-label-md text-tertiary">2. Diseño y Contenidos</h4>
+            <p class="text-body-sm text-secondary">Creación de wireframes</p>
+            <app-chip variant="primary" class="mt-2 block w-fit">En progreso</app-chip>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-border ring-4 ring-surface"></div>
+            <h4 class="text-label-md text-tertiary">3. Desarrollo Web</h4>
+            <p class="text-body-sm text-secondary">Programación</p>
+            <app-chip variant="neutral" class="mt-2 block w-fit">Pendiente</app-chip>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="space-y-6">
+      <h2 class="text-h3 text-tertiary">Archivos Recientes</h2>
+      <div class="bg-surface border border-border rounded-card p-6 space-y-4">
+        <a routerLink="/client/documents/d1" class="flex items-center justify-between p-3 rounded-lg hover:bg-neutral transition-colors group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary-soft text-primary rounded-lg flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-label-sm text-tertiary group-hover:text-primary transition-colors">Manual de Usuario</p>
+              <p class="text-xs text-secondary">Ayer</p>
+            </div>
+          </div>
+          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">Ver →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

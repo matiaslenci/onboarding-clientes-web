@@ -1,0 +1,14 @@
+<div class="lc-container py-8 max-w-4xl">
+  <div class="mb-8 flex items-center justify-between">
+    <a routerLink="/client/dashboard" class="text-secondary hover:text-primary transition-colors text-label-sm inline-flex items-center gap-1">
+      ← Volver al Dashboard
+    </a>
+    <app-button variant="secondary" (click)="exportToPDF()">
+      Descargar PDF
+    </app-button>
+  </div>
+  
+  <div class="bg-surface rounded-card p-8 md:p-12 shadow-sm border border-border" id="pdf-content">
+    <div class="prose-doc" [innerHTML]="documentHtml"></div>
+  </div>
+</div>

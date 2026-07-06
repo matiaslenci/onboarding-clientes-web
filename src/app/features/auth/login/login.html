@@ -1,0 +1,20 @@
+<form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+  <div>
+    <label for="email" class="lc-label">Email</label>
+    <input type="email" id="email" name="email" [(ngModel)]="email" required class="lc-input" placeholder="tu@empresa.com">
+  </div>
+  <div>
+    <label for="password" class="lc-label">Contraseña</label>
+    <input type="password" id="password" name="password" [(ngModel)]="password" required class="lc-input" placeholder="••••••••">
+  </div>
+  
+  <div class="pt-4 flex">
+    <app-button type="submit" variant="primary" class="w-full flex-1 justify-center">
+      Ingresar al Portal
+    </app-button>
+  </div>
+  
+  <div class="text-center mt-2">
+    <a href="#" class="text-label-sm text-secondary hover:text-primary transition-colors">¿Olvidaste tu contraseña?</a>
+  </div>
+</form>

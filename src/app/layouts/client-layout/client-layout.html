@@ -1,0 +1,26 @@
+<div class="min-h-screen flex flex-col bg-neutral">
+  <header class="bg-surface border-b border-border sticky top-0 z-10">
+    <div class="lc-container h-16 flex items-center justify-between">
+      <div class="flex items-center">
+        <div class="w-8 h-8 bg-primary rounded-lg text-white flex items-center justify-center font-display font-bold mr-3">L</div>
+        <span class="font-display font-bold text-tertiary hidden md:inline">Portal Lenci</span>
+      </div>
+      
+      <nav class="flex space-x-1 md:space-x-4">
+        <a routerLink="/client/dashboard" routerLinkActive="text-primary bg-primary-soft" class="px-3 py-2 text-label-sm md:text-label-md text-secondary rounded-lg hover:bg-neutral transition-colors">
+          Mi Proyecto
+        </a>
+      </nav>
+      
+      <div>
+        <button class="text-label-sm text-secondary hover:text-tertiary transition-colors">
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-8">
+    <router-outlet></router-outlet>
+  </main>
+</div>

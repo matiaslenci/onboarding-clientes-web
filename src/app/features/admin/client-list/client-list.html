@@ -1,0 +1,42 @@
+<div class="flex items-center justify-between mb-8">
+  <h1 class="text-h2 text-tertiary">Clientes</h1>
+  <app-button variant="primary" routerLink="/admin/clients/new">
+    Nuevo Cliente
+  </app-button>
+</div>
+
+<div class="bg-surface border border-border rounded-card overflow-hidden">
+  <table class="w-full text-left">
+    <thead>
+      <tr class="border-b border-border bg-neutral">
+        <th class="py-4 px-6 text-label-sm text-secondary">Empresa</th>
+        <th class="py-4 px-6 text-label-sm text-secondary">Estado</th>
+        <th class="py-4 px-6 text-label-sm text-secondary">Progreso</th>
+        <th class="py-4 px-6 text-label-sm text-secondary">Próxima Acción</th>
+        <th class="py-4 px-6"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients" class="border-b border-border last:border-0 hover:bg-neutral transition-colors">
+        <td class="py-4 px-6 font-semibold text-tertiary">{{ client.name }}</td>
+        <td class="py-4 px-6">
+          <app-chip [variant]="client.status === 'Completado' ? 'success' : client.status === 'Pendiente' ? 'warning' : 'primary'">
+            {{ client.status }}
+          </app-chip>
+        </td>
+        <td class="py-4 px-6">
+          <div class="flex items-center gap-2">
+            <div class="h-2 w-24 bg-border rounded-full overflow-hidden">
+              <div class="h-full bg-primary" [style.width]="client.progress + '%'"></div>
+            </div>
+            <span class="text-label-sm text-secondary">{{ client.progress }}%</span>
+          </div>
+        </td>
+        <td class="py-4 px-6 text-body-sm text-secondary">{{ client.nextAction }}</td>
+        <td class="py-4 px-6 text-right">
+          <a [routerLink]="['/admin/clients', client.id]" class="lc-btn-link text-body-sm">Gestionar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

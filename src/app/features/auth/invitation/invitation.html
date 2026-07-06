@@ -1,0 +1,21 @@
+<div class="text-center mb-6">
+  <h2 class="text-h4 text-tertiary mb-2">Aceptar Invitación</h2>
+  <p class="text-secondary text-body-sm">Crea tu contraseña para acceder al portal</p>
+</div>
+
+<form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+  <div>
+    <label for="password" class="lc-label">Nueva Contraseña</label>
+    <input type="password" id="password" name="password" [(ngModel)]="password" required class="lc-input" placeholder="••••••••">
+  </div>
+  <div>
+    <label for="confirmPassword" class="lc-label">Confirmar Contraseña</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" [(ngModel)]="confirmPassword" required class="lc-input" placeholder="••••••••">
+  </div>
+  
+  <div class="pt-4 flex">
+    <app-button type="submit" variant="primary" class="w-full flex-1 justify-center">
+      Comenzar
+    </app-button>
+  </div>
+</form>
